@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -7,6 +6,8 @@ import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Services.SystemTray
+
+import qs.components
 
 Variants {
     model: Quickshell.screens
@@ -155,31 +156,55 @@ Variants {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 12
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 12
+                spacing: 24
 
-                MusicButton { }
-                Cava {}
-
-                Text {
+                Column {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    horizontalAlignment: Text.AlignHCenter
-                    text: Qt.formatDateTime(clock.date, "hh\nmm")
-                    color: "white"
-                    font.pixelSize: 16
+                    spacing: 12
+
+                    MusicButton { }
+                    Cava {}
                 }
 
-                IconButton {
-                    text: "\uf1eb"
-                    opacity: Networking.wifiEnabled ? 1 : 0.4
-                    font.pixelSize: 16
-                    onClicked: Quickshell.execDetached(["kitty", "-e", "nmtui"])
+                Column {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: 6
+
+                    IconButton {
+                        text: "\uf455"
+                        opacity: Networking.wifiEnabled ? 1 : 0.4
+                        font.pixelSize: 14
+                        onClicked: Quickshell.execDetached(["kitty", "-e", "nmtui"])
+                    }
+
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        horizontalAlignment: Text.AlignHCenter
+                        text: Qt.formatDateTime(clock.date, "hh\nmm")
+                        color: "white"
+                        font.pixelSize: 14
+                    }
                 }
 
-                IconButton {
-                    text: "\uf293"
-                    opacity: Bluetooth.defaultAdapter?.enabled ? 1 : 0.4
-                    font.pixelSize: 16
-                    onClicked: Quickshell.execDetached(["sh", "-c", "blueman-manager"])
+
+                Column {
+                    spacing: 6
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+
+                    IconButton {
+                        text: "\uf1eb"
+                        opacity: Networking.wifiEnabled ? 1 : 0.4
+                        font.pixelSize: 16
+                        onClicked: Quickshell.execDetached(["kitty", "-e", "nmtui"])
+                    }
+
+                    IconButton {
+                        text: "\uf293"
+                        opacity: Bluetooth.defaultAdapter?.enabled ? 1 : 0.4
+                        font.pixelSize: 16
+                        onClicked: Quickshell.execDetached(["sh", "-c", "blueman-manager"])
+                    }
                 }
 
                 IconButton {
@@ -188,53 +213,8 @@ Variants {
                     onDoubleClicked: Quickshell.execDetached(["systemctl", "poweroff"])
                 }
             }
-        }   
-
-        Shape {
-            id: bump
-
-            readonly property real slope: 30
-
-            anchors.left: bar.right
-            anchors.leftMargin: -1
-            anchors.verticalCenter: bar.verticalCenter
-            width: 12
-            height: 200
-            preferredRendererType: Shape.CurveRenderer
-
-            ShapePath {
-                fillColor: bar.color
-                strokeColor: "transparent"
-                startX: 0
-                startY: 0
-
-                PathCubic {
-                    x: bump.width
-                    y: bump.slope
-                    control1X: 0
-                    control1Y: bump.slope / 2
-                    control2X: bump.width
-                    control2Y: bump.slope / 2
-                }
-
-                PathLine {
-                    x: bump.width
-                    y: bump.height - bump.slope
-                }
-
-                PathCubic {
-                    x: 0
-                    y: bump.height
-                    control1X: bump.width
-                    control1Y: bump.height - bump.slope / 2
-                    control2X: 0
-                    control2Y: bump.height - bump.slope / 2
-                }
-
-            }
-
         }
 
+        Bump { target: bar }
     }
-
 }
