@@ -6,6 +6,7 @@ import Quickshell.Widgets
 import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Networking
+import Quickshell.Services.SystemTray
 
 Variants {
     model: Quickshell.screens
@@ -71,7 +72,7 @@ Variants {
 
                 Item {
                     width: 1
-                    height: 30
+                    height: 15
                 }
 
                 Repeater {
@@ -98,6 +99,43 @@ Variants {
                             anchors.fill: parent
                             onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + modelData.id + " })")
                         }
+                    }
+                }
+
+                Item {
+                    width: 1
+                    height: 20
+                }
+
+                Column {
+                    spacing: 10
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    Repeater {
+                        model: SystemTray.items
+
+                        delegate: Rectangle {
+                            id: trayItem
+                            required property var modelData
+
+                            width: 20
+                            height: 20
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            color: "transparent"
+
+                            Image {
+                                source: modelData.icon ?? ""
+                                anchors.fill: parent
+                                sourceSize: Qt.size(width, height)
+                                fillMode: Image.PreserveAspectCrop
+
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                onClicked: trayItem.modelData.activate()
+                            }
+                        }    
                     }
                 }
             }
@@ -133,17 +171,20 @@ Variants {
                 IconButton {
                     text: "\uf1eb"
                     opacity: Networking.wifiEnabled ? 1 : 0.4
+                    font.pixelSize: 16
                     onClicked: Quickshell.execDetached(["kitty", "-e", "nmtui"])
                 }
 
                 IconButton {
                     text: "\uf293"
                     opacity: Bluetooth.defaultAdapter?.enabled ? 1 : 0.4
+                    font.pixelSize: 16
                     onClicked: Quickshell.execDetached(["sh", "-c", "blueman-manager"])
                 }
 
                 IconButton {
                     text: "\uf011"
+                    color: "#e73354"
                     onDoubleClicked: Quickshell.execDetached(["systemctl", "poweroff"])
                 }
             }

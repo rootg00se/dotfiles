@@ -25,12 +25,10 @@ local menu        = "hyprlauncher"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
--- hl.on("hyprland.start", function () 
---   hl.exec_cmd(terminal)
---   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
--- end)
-
+hl.on("hyprland.start", function () 
+   hl.exec_cmd("qs")
+   hl.exec_cmd("awww-daemon")
+end)
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -225,6 +223,25 @@ hl.config({
             natural_scroll = false,
         },
     },
+
+    group = {
+        auto_group = true,
+        drag_into_group = 1,
+
+        groupbar = {
+            gradients = true,
+            render_titles = true,
+            col = {
+                active = "rgba(89b4faff)",
+                inactive = "rgba(313244ff)",
+                locked_active = "rgba(f38ba8ff)",
+                locked_inactive = "rgba(45475aff)",
+            },
+
+            text_color = "rgba(1e1e2eff)",
+            text_color_inactive = "rgba(cdd6f4ff)",
+        },
+    },
 })
 
 hl.gesture({
@@ -248,9 +265,9 @@ hl.device({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("rofi -show drun"))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -264,6 +281,10 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+hl.bind("SUPER + G", hl.dsp.group.toggle())
+hl.bind("SUPER + CTRL + H", hl.dsp.group.next())
+hl.bind("SUPER + SHIFT + J", hl.dsp.group.prev())
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
