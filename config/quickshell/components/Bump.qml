@@ -44,7 +44,5 @@ Shape {
             control2X: 0
             control2Y: bump.height - bump.slope / 2
         }
-
     }
-
 }
