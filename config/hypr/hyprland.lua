@@ -72,12 +72,12 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"#b9b5fc", "#fd85a1"}, angle = 45 },
+            inactive_border = "#0e0e0e",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
+        resize_on_border = true,
 
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
@@ -232,14 +232,14 @@ hl.config({
             gradients = true,
             render_titles = true,
             col = {
-                active = "rgba(89b4faff)",
-                inactive = "rgba(313244ff)",
+                active = "#b9b5fc",
+                inactive = "#0e0e0e",
                 locked_active = "rgba(f38ba8ff)",
                 locked_inactive = "rgba(45475aff)",
             },
 
-            text_color = "rgba(1e1e2eff)",
-            text_color_inactive = "rgba(cdd6f4ff)",
+            text_color = "#0e0e0e",
+            text_color_inactive = "#d0d0d0",
         },
     },
 })
@@ -262,6 +262,7 @@ hl.device({
 ---- KEYBINDINGS ----
 ---------------------
 
+
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
@@ -270,7 +271,7 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -284,6 +285,8 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 hl.bind("SUPER + G", hl.dsp.group.toggle())
 hl.bind("SUPER + CTRL + H", hl.dsp.group.next())
 hl.bind("SUPER + SHIFT + J", hl.dsp.group.prev())
+hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("hyprpicker"))
+hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("wlogout -b 6 -T 300 -B 300"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]

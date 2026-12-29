@@ -58,9 +58,10 @@ mainbox {
 }
 
 imagebox {
+    expand:                      true;
     padding:                     20px;
     background-color:            transparent;
-    background-image:            url("~/.config/rofi/images/main.png", height);
+    background-image:            url("~/.config/rofi/images/main.png", width);
     orientation:                 vertical;
     children:                    [ "inputbar", "dummy", "mode-switcher" ];
 }

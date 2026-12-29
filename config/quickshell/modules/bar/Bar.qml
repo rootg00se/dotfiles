@@ -209,7 +209,7 @@ Variants {
 
                 IconButton {
                     text: "\uf011"
-                    color: "#e73354"
+                    color: "#fd85a1"
                     onDoubleClicked: Quickshell.execDetached(["systemctl", "poweroff"])
                 }
             }

@@ -1,0 +1,14 @@
+font_family JetBrainsMono Nerd Font Mono
+
+disable_ligatures no
+enable_audio_bell no
+
+shell             zsh
+shell_integration disabled
+
+url_style curly
+
+# BEGIN_KITTY_THEME
+# Black Metal
+include current-theme.conf
+# END_KITTY_THEME
